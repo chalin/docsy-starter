@@ -50,7 +50,7 @@
     "cspell": "10.5.2",
     "hugo-extended": "0.166.0",
     "link-cache": "0.6.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "sass-embedded": "1.108.2"
   },
   "optionalDependencies": {
