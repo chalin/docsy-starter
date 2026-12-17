@@ -1,23 +1,23 @@
 {
   "name": "docsy-starter",
+  "config": {
+    "hugo": "0.166.0"
+  },
   "scripts": {
     "_build": "npm run _hugo-dev --",
     "_check:format": "prettier --check .",
     "_check:links": "lychee-norm-cache",
     "_commit:public": "HASH=$(git rev-parse --short main); cd public && git add -A && git commit --allow-empty -m \"Site at $HASH\"",
     "_diff:check": "git diff --name-only --exit-code",
-    "_docsy-hugo-version": "node scripts/docsy-hugo-version.mjs",
     "_filename-error": "echo 'ERROR: the following files violate naming conventions; fix using: `npm run fix:filenames`'; echo; npm run -s _ls-bad-filenames; exit 1",
     "_filenames-to-kebab-case": "find assets content -name '*_*' ! -name '[_.]*' -exec sh -c 'mv \"$1\" \"${1//_/-}\"' _ {} \\;",
     "_hugo": "hugo --cleanDestinationDir",
     "_hugo-dev": "npm run _hugo -- -e dev -DFE",
-    "_install:hugo": "npm install --save-exact --ignore-scripts -D hugo-extended@${VERSION:-VERSION_UNSET}",
+    "_install:hugo": "hugo-gh-installer",
     "_list:theme": "npm list @docsy/theme || npm list docsy",
     "_ls-bad-filenames": "find assets content -name '*_*' ! -name '[_.]*'",
     "_netlify:prepare": "npm run -s is:clean && npm run install:safe && npm run -s is:clean",
-    "_rebuild:hugo": "npm rebuild hugo-extended --ignore-scripts=false",
     "_serve": "npm run _hugo-dev -- serve --minify --disableFastRender --renderToMemory",
-    "approve:hugo": "npm approve-scripts --allow-scripts-pin hugo-extended && npm run test:repo && npm run _rebuild:hugo",
     "build": "npm run _build --",
     "build:preview": "npm run _hugo-dev -- --minify --baseURL \"${DEPLOY_PRIME_URL:-http://localhost}\"",
     "build:production": "npm run _hugo -- --minify",
@@ -31,7 +31,9 @@
     "fix:filenames": "npm run _filenames-to-kebab-case",
     "fix:format": "npm run _check:format -- --write",
     "fix:link-cache": "npm run check:links --",
-    "install:safe": "npm ci --ignore-scripts --no-audit --no-fund && npm run _rebuild:hugo",
+    "hugo": "hugo",
+    "install:hugo": "npm run -s _install:hugo -- $npm_package_config_hugo",
+    "install:safe": "npm ci --ignore-scripts --no-audit --no-fund && npm run install:hugo",
     "is:clean": "bash -c 'o=$(git status --porcelain -uall) || exit 1; echo \"$o\"; [ -z \"$o\" ]'",
     "link-cache": "link-cache",
     "make:public": "git init public",
@@ -40,15 +42,15 @@
     "serve": "npm run _serve",
     "test": "npm run -s _list:theme && npm run check:format && npm run test:repo && npm run check:links",
     "test:repo": "node --test 'tests/*.test.mjs'",
+    "uninstall:hugo": "hugo-gh-installer --uninstall",
     "update:docsy": "echo 'INFO: set VERSION to desired Docsy version' && npm install -D @docsy/theme@${VERSION:-latest} && npm list @docsy/theme",
     "update:docsy:local": "npm install -D file:../docsy/docsy/theme && npm list @docsy/theme",
-    "update:hugo": "VERSION=${VERSION:-$(npm run -s _docsy-hugo-version)} npm run _install:hugo && echo 'INFO: review the hugo-extended release, then run: npm run approve:hugo'",
-    "update:packages": "npm exec --no -- npm-check-updates --dep 'prod,dev,optional,peer' -x hugo-extended -x @docsy/theme -u"
+    "update:packages": "npm exec --no -- npm-check-updates --dep 'prod,dev,optional,peer' -x @docsy/theme -u"
   },
   "devDependencies": {
+    "@docsy/hugo-gh-installer": "0.2.0",
     "@docsy/theme": "0.18.1",
     "cspell": "10.5.2",
-    "hugo-extended": "0.166.0",
     "link-cache": "0.6.0",
     "prettier": "3.10.2",
     "sass-embedded": "1.108.2"
@@ -58,15 +60,11 @@
   },
   "enginesComment": "Ensure that engines.node value stays consistent with the project's .nvmrc; the npm floor is where allowScripts support landed (silently ignored on older npm)",
   "engines": {
-    "node": ">=24",
+    "node": ">=26",
     "npm": ">=11.18.0"
   },
   "allowScripts": {
-    "@parcel/watcher": false,
-    "hugo-extended@0.166.0": true
-  },
-  "overrides": {
-    "adm-zip": "^0.6.1"
+    "@parcel/watcher": false
   },
   "private": true,
   "prettier": {

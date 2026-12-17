@@ -29,12 +29,8 @@ information on using pull requests.
   Link checking (`npm run check:links`, also part of `npm test`) needs the
   [lychee][] binary on your `PATH`; CI installs a pinned version.
 - Install dependencies with `npm run install:safe`: a lock-exact, script-free
-  install that then rebuilds [hugo-extended][], the only dependency approved
-  (via `allowScripts`) to run its install script.
-- To update Hugo, run `npm run update:hugo` (script-free bump to the version
-  Docsy tested against the installed theme), review the new [hugo-extended][]
-  release, then run `npm run approve:hugo`; script-enabled installs fail until
-  the new version is approved.
+  install, then the Hugo pinned as `config.hugo` in `package.json`.
+- To use another Hugo version, see Docsy's [Pinned Hugo][].
 
 ### Link checking
 
@@ -51,8 +47,8 @@ cache][]. What differs here:
   `npm run fix:link-cache` to re-verify those URLs, and commit the cache.
 
 <!-- prettier-ignore-start -->
-[hugo-extended]: https://www.npmjs.com/package/hugo-extended
 [Link checking and the link cache]: https://main--docsydocs.netlify.app/project/about/maintainer-notes/#link-checking-and-the-link-cache
+[Pinned Hugo]: https://main--docsydocs.netlify.app/project/build/hugo/
 [link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
 [lychee]: https://github.com/lycheeverse/lychee#installation
 <!-- prettier-ignore-end -->
