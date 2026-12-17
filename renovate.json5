@@ -10,11 +10,6 @@
   minimumReleaseAge: '7 days',
   packageRules: [
     {
-      // Updated deliberately: update:hugo keeps the allowScripts pin in sync.
-      matchPackageNames: ['hugo-extended'],
-      enabled: false,
-    },
-    {
       // Updated deliberately via update:docsy, following the release's
       // upgrade guide.
       matchPackageNames: ['@docsy/theme'],
