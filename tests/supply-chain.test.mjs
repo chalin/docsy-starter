@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // Narrow regression guards over the gates this repo commits: the locked
-// install-script inventory, its allowScripts disposition, and the .npmrc
-// assignment set. Docsy's tests/supply-chain-audit.test.mjs is the full
-// form; port more of it only when a new invariant needs guarding.
+// install-script inventory, its allowScripts disposition, the hugo-extended
+// name check, and the .npmrc assignment set. Docsy's
+// tests/supply-chain-audit.test.mjs is the full form; port more of it only
+// when a new invariant needs guarding.
 
 const read = (rel) =>
   readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -28,12 +29,37 @@ test('locked install-script packages match the reviewed inventory', () => {
 });
 
 test('allowScripts covers exactly the locked install-script packages', () => {
-  // The only locked install script is denied. The deny is unversioned:
-  // false for every version.
+  // The deny is unversioned: false for every version.
   assert.deepEqual(
     readJSON('package.json').allowScripts,
     { '@parcel/watcher': false },
     'allowScripts covers exactly the locked install-script packages',
+  );
+});
+
+test('hugo-extended is outside the manifest and the lockfile', () => {
+  // The inventory test only sees hasInstallScript. A lock entry can omit
+  // that flag and still name the package.
+  const manifest = readJSON('package.json');
+  const manifestNames = [
+    'dependencies',
+    'devDependencies',
+    'optionalDependencies',
+    'peerDependencies',
+  ].flatMap((key) => Object.keys(manifest[key] ?? {}));
+  const lockNames = Object.keys(readJSON('package-lock.json').packages);
+  const hits = [
+    ...manifestNames.filter((name) => name === 'hugo-extended'),
+    ...lockNames.filter(
+      (key) =>
+        key === 'node_modules/hugo-extended' ||
+        key.endsWith('/node_modules/hugo-extended'),
+    ),
+  ];
+  assert.deepEqual(
+    hits,
+    [],
+    'hugo-extended is outside the manifest and the lockfile',
   );
 });
 

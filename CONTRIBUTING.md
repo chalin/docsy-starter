@@ -29,7 +29,7 @@ information on using pull requests.
   Link checking (`npm run check:links`, also part of `npm test`) needs the
   [lychee][] binary on your `PATH`; CI installs a pinned version.
 - Install dependencies with `npm run install:safe`: a lock-exact, script-free
-  install, then the Hugo pinned as `config.hugo` in `package.json`.
+  install that then fetches the Hugo pinned as `config.hugo` in `package.json`.
 - To use another Hugo version, see Docsy's [Pinned Hugo][].
 
 ### Link checking
