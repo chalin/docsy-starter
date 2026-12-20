@@ -53,7 +53,7 @@
     "cspell": "10.7.0",
     "link-cache": "0.6.1",
     "prettier": "3.10.2",
-    "sass-embedded": "1.108.2"
+    "sass-embedded": "1.109.0"
   },
   "optionalDependencies": {
     "npm-check-updates": "23.1.1"
