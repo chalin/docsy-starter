@@ -47,8 +47,8 @@ cache][]. What differs here:
   `npm run fix:link-cache` to re-verify those URLs, and commit the cache.
 
 <!-- prettier-ignore-start -->
-[Link checking and the link cache]: https://main--docsydocs.netlify.app/project/about/maintainer-notes/#link-checking-and-the-link-cache
-[Pinned Hugo]: https://main--docsydocs.netlify.app/project/build/hugo/
+[Link checking and the link cache]: https://main--docsydocs.netlify.app/project/quality/link-checking/
+[Pinned Hugo]: https://main--docsydocs.netlify.app/project/build/hugo/#pinned-hugo
 [link-cache's one rule]: https://github.com/chalin/link-cache/blob/main/docs/operating-model.md#one-rule
 [lychee]: https://github.com/lycheeverse/lychee#installation
 <!-- prettier-ignore-end -->
