@@ -120,7 +120,7 @@ params:
 
 module:
   hugoVersion:
-    min: 0.160.1
+    min: 0.173.1
   mounts:
     - source: content/en
       target: content
